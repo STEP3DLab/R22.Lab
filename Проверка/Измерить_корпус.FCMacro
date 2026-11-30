@@ -1,0 +1,36 @@
+# FreeCAD 1.0. Копия текущего набора параметров создаётся в памяти при каждом открытии.
+# Исходник не сохраняется. Откройте макрос до открытия проверяемого файла.
+from pathlib import Path
+import FreeCAD as App
+import Part
+from PySide import QtGui
+import csv, tempfile, shutil
+def read_housing(shape):
+    walls=[f for f in shape.Faces if isinstance(f.Surface,Part.Cylinder) and abs(f.Surface.Axis.z)>.9999 and abs(f.Surface.Center.y)<.004 and 16<f.Surface.Radius<25]
+    centres=sorted({round(f.Surface.Center.x,5) for f in walls})
+    radii={round(f.Surface.Radius,5) for f in walls}
+    floors={round(f.CenterOfMass.z,5) for f in shape.Faces if isinstance(f.Surface,Part.Plane) and abs(f.normalAt(0,0).z)>.999999 and -15<f.CenterOfMass.z<-6 and f.Area>400}
+    if len(centres)!=2 or len(radii)!=1 or len(floors)!=1:
+        raise ValueError("Форма поверхностей требует ручного измерения по ключу.")
+    return centres[0],centres[1],radii.pop(),-floors.pop()
+def run():
+    name=QtGui.QFileDialog.getOpenFileName(None,"Первый редактируемый корпус","","FreeCAD (*.FCStd)")[0]
+    if not name:return
+    form,ok=QtGui.QInputDialog.getItem(None,"Условие","Исполнение по листу",["А","Б"],0,False)
+    if not ok:return
+    form=str(form);rows=[]
+    for state,(z,b,g) in enumerate([(18,10,.40),(20,10,.40),(18,12,.40),(18,10,.65),(20,12,.65)],1):
+        with tempfile.TemporaryDirectory() as td:
+            fresh=Path(td)/'HousingTest.FCStd';shutil.copyfile(name,fresh);doc=App.openDocument(str(fresh))
+            try:
+                p=doc.getObject("Params");o=doc.getObject("Case")
+                if not p or not o:
+                    raise ValueError("Имена объектов изменены. Используйте ручные измерения по ключу.")
+                for cell,val in [('B3',str(z)),('B4',str(b)+' mm'),('B5',str(g)+' mm')]:p.set(cell,val)
+                doc.recompute();s=o.Shape;xl,xr,R,h=read_housing(s)
+                rows.append((state,z,b,g,round(xr-xl,5),R,h,round(R-z-2,5),round(h+(g if form=='А' else .4)-b,5),s.isValid() and len(s.Solids)==1))
+            finally:App.closeDocument(doc.Name)
+    App.Console.PrintMessage("Проба | z | b | g | a | R | h | радиальный зазор | торцевой зазор | одно тело\n")
+    for row in rows:App.Console.PrintMessage(" | ".join(map(str,row))+"\n")
+try:run()
+except Exception as exc:App.Console.PrintError("Проверка остановлена. "+str(exc)+"\n")

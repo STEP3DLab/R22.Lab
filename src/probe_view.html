@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Какие модели различит проверка?</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f7f8f5;color:#182d34;font:16px/1.52 Inter,Arial,sans-serif}main{max-width:930px;padding:clamp(20px,5vw,58px);margin:0 auto}h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.045em;line-height:1.05;margin:0 0 18px}h2{font-size:21px;letter-spacing:-.025em;margin:24px 0 8px}p{max-width:75ch;margin:9px 0 16px}fieldset{border:0;margin:22px 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:8px}legend{font-size:17px;font-weight:700;padding:0;margin-bottom:10px}label{background:white;border:1px solid #9db5b3;padding:7px 12px;border-radius:6px}label:has(:checked){background:#dfefeb;border-color:#216c70}input{accent-color:#17686c} #count{color:#155e63;font-weight:700;font-variant-numeric:tabular-nums}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;background:white;min-width:540px}td,th{border-bottom:1px solid #d6dfdd;padding:9px 12px;text-align:right}td:first-child,th:first-child{text-align:left}td.picked,th.picked{background:#e9f3ef}th{color:#2b444a}small{color:#4c6268}summary{cursor:pointer;font-weight:600}details{margin-top:15px}
+</style><main><h1>Какие модели различит проверка?</h1>
+<p>Выберите изменения в спецификации насоса. В таблице приведены измеренные глубины расточек. Для сравнения программа также использует межосевое расстояние и радиус. Исходное состояние прошло семь файлов, образующих пять классов.</p>
+<fieldset id="checks"><legend>Изменения относительно исходного корпуса</legend>
+<label><input type="checkbox" value="II"> II · число зубьев</label>
+<label><input type="checkbox" value="III"> III · ширина</label>
+<label><input type="checkbox" value="IV"> IV · прокладка</label>
+<label><input type="checkbox" value="V" checked> V · все вместе</label></fieldset>
+<p role="status" aria-live="polite" id="count"></p><p id="pairs"></p>
+<h2>Глубина расточки, мм</h2><div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+<details><summary>Как читать результат</summary><p>Файлы в одной строке воспроизводят одинаковые тройки измерений во всех пяти состояниях. Какое поведение подходит конкретному корпусу, устанавливают по опоре крышки. Отличие хотя бы одной координаты более чем на 0,04 мм разделяет две строки. Другие законы параметризации потребуют дополнительных проверок.</p></details>
+<noscript>Для выбора проверок включите JavaScript. Таблицы измерений и готовый результат также доступны в CSV и JSON проекта.</noscript>
+</main><script>
+const data=__DATA__;
+const states=['I','II','III','IV','V'];
+const checks=[...document.querySelectorAll('#checks input')];
+const label=members=>members.map(s=>s.replaceAll('_',' ')).join(' / ');
+function render(){
+ const selected=new Set(checks.filter(x=>x.checked).map(x=>x.value));
+ const identified=new Set([...selected].flatMap(s=>data.result.covered_pairs[s].map(p=>p.join(','))));
+ const unresolved=[];
+ for(let a=0;a<data.result.classes.length;a++)for(let b=a+1;b<data.result.classes.length;b++)
+  if(!identified.has([a,b].join(',')))unresolved.push(label(data.result.classes[a])+' ↔ '+label(data.result.classes[b]));
+ document.getElementById('count').textContent='Различаются '+identified.size+' из '+data.result.class_pairs+' пар классов.';
+ document.getElementById('pairs').textContent=unresolved.length?'Совпадают в выбранных пробах: '+unresolved.join('; ')+'.':'Каждая пара различается хотя бы в одной выбранной пробе.';
+ const header=document.createElement('tr');const name=document.createElement('th');name.textContent='Файлы класса';header.append(name);
+ for(const st of states){const el=document.createElement('th');el.scope='col';el.textContent=st;if(selected.has(st))el.className='picked';header.append(el);}
+ document.getElementById('head').replaceChildren(header);
+ const body=document.getElementById('body');body.replaceChildren();
+ for(const group of data.result.classes){
+  const tr=document.createElement('tr');const th=document.createElement('th');th.scope='row';th.textContent=label(group);tr.append(th);
+  for(const st of states){const td=document.createElement('td');td.textContent=data.depth[group[0]][st].toFixed(2).replace('.',',');if(selected.has(st))td.className='picked';tr.append(td)}
+  body.append(tr);
+ }
+}
+checks.forEach(el=>el.addEventListener('change',render));render();
+</script></html>
