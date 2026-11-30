@@ -38,3 +38,7 @@ python3 src/verify_release.py --measurements build/measurements.csv
 * `python3 src/pilot.py` создаёт в `build/generation/work/kit/Занятие` комплект карточек, ключ, сценарий и таблицы. Нужны ReportLab, Pillow, openpyxl, Open Sans и DejaVu Sans. Файлы шрифтов в примере ищутся в системном каталоге Linux. Тексты подготовительных карточек находятся в `src/preparation.py`.
 
 В полном вычислительном цикле запустите выбор проб с `--measurements build/measurements.csv` и сравните результат с `data/probe-sets.json`. Сверьте `build/section/contact.csv` с `data/contact.csv`. Пустые формы оценивания и восемь авторских CAD-файлов относятся к разным частям проекта. Строки таблицы перестроений описывают состояние файла.
+
+## Дополнение 1.1
+
+[Повторная серия К71](extension/README.md) содержит самостоятельный способ измерить глубину по двум вертикальным сечениям тела. Для проверки сохранённых таблиц выполните `python3 extension/check_catalog.py` из корня проекта. Две промежуточные толщины выбраны для проверки явно построенной альтернативы. Для построения сравнительного рисунка из обеих таблиц установите matplotlib и выполните `python3 extension/plot_clearances.py`.
