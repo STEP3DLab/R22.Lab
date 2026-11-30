@@ -35,4 +35,4 @@ npm run lint    # ESLint (Next.js core-web-vitals)
 
 **Корпус шестерённого насоса.** Сборки FreeCAD и STEP, разрез, задание для СПО и вузов и код проверки. На восьми CAD-файлах можно повторить 40 перестроений и проверить, какие изменения обнаруживают ошибку в размерной цепи.
 
-[Открыть проект](https://github.com/STEP3DLab/R22.Lab/tree/gear-pump-study-v1) · [Скачать выпуск 1.0 в ZIP](https://github.com/STEP3DLab/R22.Lab/archive/9e8ca25217260d18c7f392647a547f4b6a8f4e1b.zip)
+[Открыть сайт и провести проверку](https://step3dlab.github.io/R22.Lab/gear-pump/) · [Исходники и модели, версия 1.1](https://github.com/STEP3DLab/R22.Lab/tree/cd2b6b2c550b70f913713906ccca026488e6246a) · [Скачать выпуск 1.0 в ZIP](https://github.com/STEP3DLab/R22.Lab/archive/9e8ca25217260d18c7f392647a547f4b6a8f4e1b.zip)
