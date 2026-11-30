@@ -80,6 +80,8 @@
     shaft.value=degrees(state);shaft.disabled=state.focus;
     byId('distance').textContent=range.value+' %';
     byId('degrees').textContent=shaft.value+'°';
+    range.setAttribute('aria-valuetext',range.value+' %');
+    shaft.setAttribute('aria-valuetext',shaft.value+'°');
     for(const radio of document.querySelectorAll('input[name="form"]'))radio.checked=radio.value===state.form;
     const support=byId('support');
     support.setAttribute('aria-pressed',String(state.focus));

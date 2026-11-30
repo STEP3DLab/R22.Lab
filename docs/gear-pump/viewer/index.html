@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>CAD-сборка шестерённого насоса — STEP3DLab</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/type.css">
   <link rel="stylesheet" href="viewer.css">
   <script defer src="geometry.js"></script>
   <script defer src="render.js"></script>
@@ -33,10 +35,10 @@
   </div>
   <p class="caption" id="caption" aria-live="polite">Учебная сборка по геометрии FreeCAD. На переднем плане — зубчатая пара и корпус с рабочими расточками.</p>
   <div class="controls" id="controls" hidden>
-    <label class="slider"><span>Разнос деталей</span><output id="distance" for="lift">64 %</output>
+    <label class="slider"><span>Разнос деталей</span><output id="distance" for="lift" aria-label="Разнос деталей в процентах">64 %</output>
       <input type="range" id="lift" min="0" max="100" value="64" aria-label="Разнос деталей">
     </label>
-    <label class="slider"><span>Поворот вала</span><output id="degrees" for="turn">0°</output>
+    <label class="slider"><span>Поворот вала</span><output id="degrees" for="turn" aria-label="Угол поворота вала">0°</output>
       <input type="range" id="turn" min="0" max="360" value="0" aria-label="Поворот ведущего вала">
     </label>
   </div>

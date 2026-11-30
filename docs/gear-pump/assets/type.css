@@ -1,0 +1,35 @@
+@font-face {
+  font-family: "Bebas Neue";
+  src: url("fonts/bebas-neue-bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Evolventa;
+  src: url("fonts/evolventa-regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Evolventa;
+  src: url("fonts/evolventa-bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --serifless: Evolventa, Arial, sans-serif;
+  --display: "Bebas Neue", "Arial Narrow", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  --navy: #082567;
+  --royal: #102fa1;
+  --blue: #007fff;
+  --sky: #d5e4f4;
+  --ice: #f0f5fb;
+  --ink: #172b4d;
+  --quiet: #405575;
+  --rule: #c8d6e7;
+  --red: #a91917;
+}

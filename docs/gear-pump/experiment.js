@@ -24,6 +24,35 @@
     }
   };
   const format = n => Number(n).toFixed(2).replace('.',',').replace('-','−');
+  const floorY = 61;
+  const unitsPerMillimetre = 120;
+  const drawings = Object.fromEntries(
+    [...document.querySelectorAll('[data-section]')].map(svg => {
+      const parts = Object.fromEntries([...svg.querySelectorAll('[data-part]')].map(node => [node.dataset.part, node]));
+      return [svg.dataset.section, parts];
+    })
+  );
+  function drawSection(parts, clearance) {
+    const lidY = floorY - clearance * unitsPerMillimetre;
+    const intersection = Math.max(0, lidY - floorY);
+    parts.lid.setAttribute('height', String(lidY - 4));
+    parts.edge.setAttribute('d', 'M6 '+lidY+'H166');
+    parts.dimension.setAttribute('d', 'M171 '+lidY+'H183M177 '+lidY+'V'+floorY+'M171 '+floorY+'H183');
+    parts.intersection.setAttribute('height', String(intersection));
+    parts.hatching.setAttribute('height', String(intersection));
+    parts.contact.setAttribute('visibility', clearance === 0 ? 'visible' : 'hidden');
+  }
+  const verdicts = {
+    interference: 'Шестерня пересекает крышку',
+    contact: 'Номинальный зазор исчерпан',
+    excess: 'Зазор вышел за допуск',
+    pass: 'Обе модели выдержали проверку'
+  };
+  function clearanceStatus(gap) {
+    if (gap < 0) return 'interference';
+    if (gap === 0) return 'contact';
+    return gap < .08 || gap > .12 ? 'excess' : 'pass';
+  }
   let activeCase = 'К53', activeState = 'V';
   function show() {
     const pair = data[activeCase][activeState], reference=pair.ref, model=pair.test;
@@ -31,10 +60,14 @@
     el('model-value').textContent=format(model.gap);
     el('model-label').textContent='Модель '+activeCase;
     el('inputs').textContent='z = '+model.z+'  ·  b = '+format(model.b)+' мм  ·  g = '+format(model.g)+' мм';
-    const position = n => (100*(n+0.20)/0.60)+'%';
-    el('ref-marker').style.left=position(reference.gap);
-    el('model-marker').style.left=position(model.gap);
-    el('verdict').textContent=model.gap<0 ? 'Шестерня пересекает крышку' : model.gap===0 ? 'Номинальный зазор исчерпан' : Math.abs(model.gap-.10)>.02 ? 'Зазор вышел за допуск' : 'Обе модели выдержали проверку';
+    drawSection(drawings.ref, reference.gap);
+    drawSection(drawings.model, model.gap);
+    const status = clearanceStatus(model.gap);
+    el('readout').dataset.status = status;
+    el('extra-key').hidden = status !== 'contact' && status !== 'interference';
+    el('extra-label').textContent = status === 'contact' ? 'Касание' : 'Пересечение';
+    el('spoken').textContent = 'Торцевой зазор. Эталон А: '+format(reference.gap)+' мм. Модель '+activeCase+': '+format(model.gap)+' мм.';
+    el('verdict').textContent = verdicts[status];
     el('why').textContent=why[activeCase][activeState];
     for(const btn of el('states').querySelectorAll('button')) btn.setAttribute('aria-pressed',String(btn.dataset.state===activeState));
   }

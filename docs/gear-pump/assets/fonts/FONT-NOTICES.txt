@@ -1,0 +1,22 @@
+Bebas Neue Bold
+Copyright (c) 2010 Ryoichi Tsunekawa / Dharma Type. This is the
+2014 Fontfabric version from the type designer’s official repository.
+License: SIL Open Font License 1.1. See Bebas-Neue-OFL.txt.
+Source and original font:
+https://github.com/dharmatype/Bebas-Neue/tree/46e72cec95ee599f72c0de4a12cfe64828949236/fonts/BebasNeue%282014%29ByFontFabric
+The original outlines, full character set and OpenType names are retained.
+Web packaging: WOFF2 compression of BebasNeue-Bold.otf with fontTools.
+
+Evolventa Regular and Bold
+Copyright (c) 2016 Alex I. Kuznetsov.
+Contains URW Gothic L, Copyright 1996 URW Software / URW.
+Offered by the author under the terms of either GNU General Public License
+version 2 or LaTeX Project Public License 1.3c or later. Distributed here
+under the latter. Both original license texts accompany this package.
+Complete original sources, fonts and documentation:
+https://github.com/evolventa/evolventa/tree/affe57dccd6773db7a33256f56bfe4903439fcb7
+https://github.com/evolventa/evolventa/archive/affe57dccd6773db7a33256f56bfe4903439fcb7.zip
+https://evolventa.github.io/
+Web packaging: all glyphs, OpenType names and layout features retained;
+the original Regular and Bold WOFF wrappers were converted to WOFF2
+with fontTools. No glyph outlines were redrawn or subsetted.

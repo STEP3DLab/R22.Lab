@@ -4,37 +4,82 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Когда верный зазор скрывает ошибку · R22.Lab</title>
 <meta name="description" content="Открытая инженерная задача Владимира Ганьшина. Разберите шестерённый насос в 3D, сравните измерения FreeCAD и скачайте модели и материалы занятия.">
-<meta name="theme-color" content="#102929">
+<meta name="theme-color" content="#082567">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bebas-neue-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/type.css">
 <link rel="stylesheet" href="style.css">
 <script defer src="assets/results.js"></script><script defer src="experiment.js"></script>
 </head>
 <body><a class="skip" href="#experiment">К эксперименту</a>
-<header class="mast"><div class="wrap bar"><a class="brand" href="./index.html" aria-label="R22.Lab, главная страница проекта"><span class="stamp" aria-hidden="true">R</span><span>R22<span class="dot">.</span>Lab</span></a><nav aria-label="Разделы сайта"><a href="#experiment">Эксперимент</a><a href="#assembly">3D-сборка</a><a href="#method">Методика</a><a href="#files">Материалы</a></nav><a class="git" href="https://github.com/STEP3DLab/R22.Lab/tree/cd2b6b2c550b70f913713906ccca026488e6246a">GitHub <span aria-hidden="true">↗</span></a></div></header>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="university-mark" href="https://rgsu.net/" rel="external" aria-label="Официальный сайт Российского государственного социального университета"><img src="assets/rgsu-logo.png" width="1099" height="409" alt="Российский государственный социальный университет"></a>
+    <div class="project-id"><a class="brand" href="./index.html" aria-label="R22.Lab, главная страница проекта">R22.Lab</a><span>Учебный проект Владимира Ганьшина</span></div>
+    <nav aria-label="Разделы сайта"><a href="#experiment">Эксперимент</a><a href="#assembly">3D-сборка</a><a href="#method">Методика</a><a href="#files">Материалы</a></nav>
+    <a class="git" href="https://github.com/STEP3DLab/R22.Lab/tree/cd2b6b2c550b70f913713906ccca026488e6246a">GitHub <span class="arrow" aria-hidden="true"></span></a>
+  </div>
+</header>
 <main>
-<section class="hero"><div class="wrap hero-in"><div class="hero-copy"><p class="eyebrow"><span class="line"></span> Реверсивный инжиниринг</p><h1>Когда верный зазор скрывает <em>ошибку</em></h1>
-<p class="lede">Два корпуса дают одинаковый зазор, даже когда меняют три параметра сразу. Замените одну деталь и проверьте, в какой модели шестерня упрётся в крышку.</p>
-<div class="actions"><a class="btn primary" href="#experiment">Провести проверку <span aria-hidden="true">↓</span></a><a class="under" href="#assembly">Разобрать насос в 3D <span aria-hidden="true">↗</span></a></div></div>
-<figure class="hero-figure"><img width="1150" height="835" src="assets/pump.webp" fetchpriority="high" alt="Взрыв-схема насоса. Шестерни и валы вынесены из расточек, за ними видны отдельная плоская прокладка, крышка и винты."><figcaption><span class="cross" aria-hidden="true"></span> Исполнение А <span class="hair"></span> CAD-сборка в разборе</figcaption></figure></div></section>
-<div class="specs"><dl class="wrap spec-grid"><div><dt>Целевой торцевой зазор</dt><dd>0,10 <small>мм</small></dd></div><div><dt>Компоненты сборок А / Б</dt><dd>17 <i>/</i> 21</dd></div><div><dt>Основная серия</dt><dd>40 <small>перестроений</small></dd></div><div><dt>Дополнительная серия</dt><dd>14 <small>перестроений</small></dd></div></dl></div>
-<section id="experiment" class="wrap section"><div class="intro"><h2>Испытайте модель</h2><p>Выберите изменение сборки. Каждое показание получено после открытия файла и перестроения геометрии в FreeCAD.</p></div>
+<section class="hero" aria-labelledby="project-title"><div class="wrap hero-in">
+  <div class="hero-copy">
+    <p class="discipline">Реверсивный инжиниринг</p>
+    <h1 id="project-title">Когда верный зазор <em>скрывает ошибку</em></h1>
+    <p class="lede">Два корпуса шестерённого насоса дают одинаковый зазор. Замените одну деталь и проверьте, в какой модели шестерня упрётся в крышку.</p>
+    <div class="actions"><a class="btn primary" href="#experiment">Провести проверку <span class="arrow down" aria-hidden="true"></span></a><a class="under" href="#assembly">Разобрать в 3D <span class="arrow" aria-hidden="true"></span></a></div>
+  </div>
+  <figure class="hero-figure">
+    <img width="1156" height="752" src="assets/pump.webp" fetchpriority="high" alt="Шестерённый насос в разборе. Над расточками корпуса видна зубчатая пара, справа — плоская прокладка, крышка и винты.">
+    <figcaption><span class="fig-line" aria-hidden="true"></span>Шестерённый насос <span class="middle-dot" aria-hidden="true">·</span> исполнение А</figcaption>
+  </figure>
+</div></section>
+<div class="specs"><dl class="wrap spec-grid"><div><dt>Целевой торцевой зазор</dt><dd>0,10 <small>мм</small></dd></div><div><dt>Деталей в сборках А и Б</dt><dd>17 <i>/</i> 21</dd></div><div><dt>Основная серия</dt><dd>40 <small>перестроений</small></dd></div><div><dt>Дополнительная серия</dt><dd>14 <small>перестроений</small></dd></div></dl></div>
+<section id="experiment" class="wrap section"><div class="intro"><h2>Испытайте модель</h2><p>Выберите модель и измените условие сборки. Сравните эталон и контрольный корпус по измерениям, полученным при перестроении в FreeCAD.</p></div>
 <div class="experiment"><div class="case-box"><fieldset id="cases" class="field"><legend>Какую модель проверить?</legend><div class="case-options"><button type="button" data-case="К53" aria-pressed="true"><b>К53</b><span>Две ошибки в формуле</span></button><button type="button" data-case="К71" aria-pressed="false"><b>К71</b><span>Выбор по каталогу</span></button></div></fieldset>
 <fieldset class="field conditions"><legend id="condition-title">Что изменить в исходном насосе?</legend><div id="states" class="states"></div></fieldset><p class="inputs" id="inputs"></p></div>
-<div class="readout" aria-live="polite" aria-atomic="true"><div class="rlabel"><span class="led"></span> Торцевой зазор <span class="unit">мм</span></div>
-<div class="values"><div><span>Эталон А</span><strong id="ref-value">0,10</strong></div><div><span id="model-label">Модель К53</span><strong id="model-value">0,10</strong></div></div>
-<div class="plot" id="plot" aria-hidden="true"><span class="target"></span><span class="zero"></span><span class="marker ref" id="ref-marker"></span><span class="marker model" id="model-marker"></span></div><div class="ticks" aria-hidden="true"><span>−0,20</span><span>0</span><span>0,20</span><span>0,40</span></div>
-<h3 id="verdict">Обе модели выдержали проверку</h3><p id="why">В К53 два отклонения глубины компенсировались. Попробуйте заменить только прокладку.</p></div></div>
+<div class="readout" id="readout">
+  <div class="rlabel"><h3>Торцевой зазор</h3><span>мм</span></div>
+  <div class="pair">
+    <div class="specimen"><span>Эталон А</span><strong id="ref-value">0,10</strong><svg class="section-sketch" viewBox="0 0 190 104" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" data-section="ref">
+        <defs><pattern id="overlap-ref" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V7" stroke="#ffffff" stroke-width="2.8"/></pattern></defs>
+        <rect class="lid" data-part="lid" x="6" y="4" width="160" height="45"/>
+        <rect class="gear" x="6" y="61" width="160" height="37"/>
+        <rect class="overlap" data-part="intersection" x="6" y="61" width="160" height="0"/>
+        <rect fill="url(#overlap-ref)" data-part="hatching" x="6" y="61" width="160" height="0"/>
+        <path class="gear-edge" d="M6 61H166"/>
+        <path class="lid-edge" data-part="edge" d="M6 49H166"/>
+        <path class="dimension" data-part="dimension" d="M171 49H183M177 49V61M171 61H183"/>
+        <path class="contact-edge" data-part="contact" d="M6 61H166" visibility="hidden"/>
+      </svg></div>
+    <div class="specimen"><span id="model-label">Модель К53</span><strong id="model-value">0,10</strong><svg class="section-sketch" viewBox="0 0 190 104" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" data-section="model">
+        <defs><pattern id="overlap-model" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V7" stroke="#ffffff" stroke-width="2.8"/></pattern></defs>
+        <rect class="lid" data-part="lid" x="6" y="4" width="160" height="45"/>
+        <rect class="gear" x="6" y="61" width="160" height="37"/>
+        <rect class="overlap" data-part="intersection" x="6" y="61" width="160" height="0"/>
+        <rect fill="url(#overlap-model)" data-part="hatching" x="6" y="61" width="160" height="0"/>
+        <path class="gear-edge" d="M6 61H166"/>
+        <path class="lid-edge" data-part="edge" d="M6 49H166"/>
+        <path class="dimension" data-part="dimension" d="M171 49H183M177 49V61M171 61H183"/>
+        <path class="contact-edge" data-part="contact" d="M6 61H166" visibility="hidden"/>
+      </svg></div>
+  </div>
+  <div class="key"><span><i class="k-lid"></i>Крышка</span><span><i class="k-gear"></i>Шестерня</span><span id="extra-key" hidden><i></i><span id="extra-label"></span></span></div>
+  <div class="report" aria-live="polite" aria-atomic="true"><span id="spoken" class="sr-only">Торцевой зазор эталона А и модели К53 равен 0,10 мм.</span><h3 id="verdict">Обе модели выдержали проверку</h3><p id="why">При совместном изменении параметров два отклонения в К53 компенсировались.</p></div>
+</div></div>
 <noscript><p>Данные доступны в таблицах ниже. При толщине прокладки 0,55 мм эталон А дал 0,10 мм зазора, К71 — 0,00 мм.</p></noscript>
-<details class="details"><summary>Откуда берутся показания?</summary><div><p>Шестерня опирается на дно расточки. В исполнении А торцевой зазор <var>c = h + g − b</var>, где <var>h</var> — глубина расточки по поверхностям CAD, <var>g</var> — сжатая толщина прокладки, <var>b</var> — ширина шестерни. Отрицательный зазор означает пересечение, нулевой — касание в номинальной геометрии. Полоса на шкале соответствует 0,10 ± 0,02 мм.</p><p><a href="assets/main-series.csv" download>Таблица основной серии (CSV)</a> · <a href="assets/catalog-series.csv" download>Таблица К71 и эталона (CSV)</a></p></div></details>
+<details class="details"><summary>Откуда берутся показания?</summary><div><p>Шестерня опирается на дно расточки. В исполнении А торцевой зазор <var>c = h + g − b</var>, где <var>h</var> — глубина расточки по поверхностям CAD, <var>g</var> — сжатая толщина прокладки, <var>b</var> — ширина шестерни. Отрицательный зазор означает пересечение, нулевой — касание в номинальной геометрии. На схеме обе пары совмещены по верхнему торцу шестерни. Расстояния по вертикали приведены в одном масштабе. Допустимый зазор в этой задаче — от 0,08 до 0,12 мм.</p><p><a href="assets/main-series.csv" download>Таблица основной серии (CSV)</a> · <a href="assets/catalog-series.csv" download>Таблица К71 и эталона (CSV)</a></p></div></details>
 <details class="details"><summary>Почему пяти проб может не хватить?</summary><div><p>В модели К53 ошибка глубины равна <var>Δb/8 − Δg</var>. В совместной пробе ширина выросла на 2 мм, а прокладка — на 0,25 мм. Ошибка исчезла: <var>2/8 − 0,25 = 0</var>. Отдельная замена каждого входа обнаруживает отклонение.</p><p>В основной серии сравнивали межосевое расстояние, радиус и глубину расточек. Два состояния уже разделили все десять пар среди пяти заданных классов. Но К71 совпал с эталоном во всех пяти пробах: в них использовались всего две толщины прокладки. Третья толщина проверяет, строится ли корпус по фактической толщине.</p><p><a href="https://github.com/STEP3DLab/R22.Lab/blob/cd2b6b2c550b70f913713906ccca026488e6246a/src/select_probes.py">Алгоритм выбора проб (Python)</a> · <a href="https://github.com/STEP3DLab/R22.Lab/blob/cd2b6b2c550b70f913713906ccca026488e6246a/extension/measurements.csv">Все семь состояний эталона и К71</a></p></div></details></section>
 <section id="assembly" class="section assembly"><div class="wrap"><div class="intro"><h2>Что держит крышку?</h2><p>В исполнении А крышка опирается на сжатую прокладку. В Б её высоту задают четыре жёсткие втулки. Найдите эти поверхности и проследите, как собирается узел.</p></div>
 <div class="frame"><iframe title="Интерактивная CAD-сборка шестерённого насоса" src="./viewer/index.html" loading="lazy"></iframe></div>
-<div class="view-foot"><span>Номинальная геометрия сборок А и Б</span><a href="viewer/index.html">Открыть 3D отдельно <span aria-hidden="true">↗</span></a></div></div></section>
-<section class="wrap section method" id="method"><div class="intro"><h2>Что увидит преподаватель</h2><p>Задача для студентов СПО и вузов. Одна сетка описывает размеры корпуса. Решение о том, как они должны меняться, студент принимает по паспорту пары и описанию опоры.</p></div>
+<div class="view-foot"><span>Номинальная геометрия сборок А и Б</span><a href="viewer/index.html">Открыть 3D отдельно <span class="arrow" aria-hidden="true"></span></a></div></div></section>
+<section class="wrap section method" id="method"><div class="intro"><h2>Как оценить первую работу</h2><p>Задача для студентов СПО и вузов. Одна сетка описывает размеры корпуса. Решение о том, как они должны меняться, студент принимает по паспорту пары и описанию опоры.</p></div>
 <div class="method-grid"><div><h3>Первая самостоятельная попытка</h3><ol class="instruction"><li>Попросите выбрать одну проверку и записать прогноз до выдачи подсказки. Для этой пробы есть печатные листы А и Б.</li><li>Сохраните первое объяснение и редактируемую модель до дополнительной помощи. Отметьте доступные источники и время сдачи.</li><li>Отдельно измените ширину шестерни и толщину прокладки. Сопоставьте обе реакции с указанной студентом опорой и прогнозом.</li></ol></div>
 <div class="matrix"><h3>Как читать первую работу</h3><table><caption>Две раздельные проверки CAD</caption><thead><tr><th scope="col">Опора и прогноз</th><th scope="col">Прошли обе</th><th scope="col">Есть ошибка</th></tr></thead><tbody><tr><th scope="row">Обоснованы</th><td>Объяснение согласуется с моделью</td><td>Проверить реализацию связи</td></tr><tr><th scope="row">Есть ошибка</th><td>Основание выбора остаётся неясным</td><td>Разобрать выбор опоры и построение</td></tr></tbody></table><p>Отсутствующее свидетельство отмечают как пропуск. Учебная апробация предстоит. Зазоры и глубины измерены на авторских CAD-моделях.</p></div></div></section>
-<section id="files" class="files"><div class="wrap section"><div class="intro"><h2>Заберите проект</h2><p>В полном комплекте — редактируемые корпуса, сборки STEP, измерения, скрипты проверки и материалы для занятия. Для просмотра сайта установка САПР не требуется.</p></div>
-<div class="download-box"><div><span class="filekind">КОМПЛЕКТ 1.1</span><h3>Модели, задания и исходный код</h3></div><a class="btn primary" href="https://github.com/STEP3DLab/R22.Lab/archive/cd2b6b2c550b70f913713906ccca026488e6246a.zip">Скачать всё в ZIP <span aria-hidden="true">↓</span></a></div>
+<section id="files" class="files"><div class="wrap section"><div class="intro"><h2>Скачать материалы</h2><p>В полном комплекте — редактируемые корпуса, сборки STEP, измерения, скрипты проверки и материалы для занятия. Сайт и 3D-сборку можно также скачать для работы без интернета.</p></div>
+<div class="download-box"><div><span class="filekind">КОМПЛЕКТ 1.1</span><h3>Модели, задания и исходный код</h3></div><a class="btn primary" href="https://github.com/STEP3DLab/R22.Lab/archive/cd2b6b2c550b70f913713906ccca026488e6246a.zip">Скачать комплект в ZIP <span class="arrow down" aria-hidden="true"></span></a></div>
 <div class="resources"><a href="assets/session.pdf"><span>Сценарий занятия</span><small>PDF · 75 минут</small></a><a href="assets/first-test.pdf"><span>Первый выбор проверки, А и Б</span><small>PDF · 2 листа</small></a><a href="assets/rubric.pdf"><span>Ключ проверяющего</span><small>PDF · 8 признаков</small></a><a href="https://github.com/STEP3DLab/R22.Lab/tree/cd2b6b2c550b70f913713906ccca026488e6246a/Сборки"><span>Сборки FreeCAD и STEP</span><small>FCStd · STEP.GZ</small></a><a href="https://github.com/STEP3DLab/R22.Lab/tree/cd2b6b2c550b70f913713906ccca026488e6246a/extension"><span>Контрольная модель К71</span><small>FCStd · CSV · Python</small></a><a href="https://github.com/STEP3DLab/R22.Lab/blob/cd2b6b2c550b70f913713906ccca026488e6246a/REPRODUCE.md"><span>Повторить измерения</span><small>Инструкция</small></a><a href="assets/site-offline.zip" download><span>Сайт для работы без интернета</span><small>ZIP · HTML и 3D</small></a><a href="https://github.com/STEP3DLab/R22.Lab/tree/main/docs/gear-pump"><span>Исходный код сайта и 3D-просмотра</span><small>GitHub</small></a></div></div></section>
-</main><footer><div class="wrap foot"><div><strong>Владимир Ганьшин</strong><span>Реверсивный инжиниринг и профессиональное образование</span></div><a href="https://github.com/STEP3DLab/R22.Lab/tree/cd2b6b2c550b70f913713906ccca026488e6246a">Исходники на GitHub <span aria-hidden="true">↗</span></a></div></footer>
+</main><footer><div class="wrap foot">
+  <div class="credit"><strong>Владимир Ганьшин</strong><span>Автор проекта · Технопарк РГСУ</span><a class="credits" href="assets/credits.txt">Источники оформления</a></div>
+  <a class="university" href="https://rgsu.net/" rel="external"><span>Российский государственный<br>социальный университет</span><span class="arrow" aria-hidden="true"></span></a>
+</div></footer>
 </body></html>
