@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "Укажите автора, версию комплекта и идентификатор использованного коммита."
-title: "Прогноз студента и первая CAD-модель в оценке самостоятельного освоения параметризации. Модели, измерения, рисунки и материалы для пилота"
+title: "Вычислительная проверка методики сопоставления прогноза студента и поведения параметрической CAD-модели. Модели, измерения, симуляция и материалы для пилота"
 authors:
   - family-names: "Ганьшин"
     given-names: "Владимир Константинович"
-version: "1.2-article.1"
+version: "1.2-article.2"
 date-released: 2026-12-03
-url: "https://github.com/STEP3DLab/R22.Lab/tree/gear-pump-article-2026-12"
+url: "https://github.com/STEP3DLab/R22.Lab/tree/gear-pump-article-simulation-2026-12"
